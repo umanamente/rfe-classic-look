@@ -26,7 +26,7 @@ for (const [look, name, split, color] of [['PortI', 'IO_Port', false, purple], [
 }
 port('PortParts', 'PortIntake', light(purple)); port('PortParts', 'PortOutlet', light(blue)); port('PortParts', 'PortInMark', pointer(true)); port('PortParts', 'PortOutMark', pointer(false));
 const pane = (fill, more = '') => box(-39, -39, 78, 55, 6, fill, more);
-const cold = lit => pane(lit ? shade('#8fd8ee', '#2f6f86') : shade('#3a4a50', '#5a6c73')) + (lit ? box(-30, -37, 60, 2.600, 1.300, '#eaffff') : '') + line('M-34 0H34', lit ? '#bff0fb' : '#7b8e95', 1.500);
+const cold = lit => pane(lit ? shade('#36707f', '#1a4251') : shade('#3a4a50', '#5a6c73')) + (lit ? box(-30, -37, 60, 2.600, 1.300, '#a9d3dc') : '') + line('M-34 0H34', lit ? '#6fa9b8' : '#7b8e95', 1.500);
 const frost = path('M-39 -33A6 6 0 0 1 -33 -39H-12L-39 -8Z', '#fff', 'opacity=".28"') + path('M-39 6L6 -39H14L-39 14Z', '#fff', 'opacity=".18"') + [[-39, 16, 1, -1], [39, 16, -1, -1], [39, -39, -1, 1]].map(([x, y, a, b]) => `<g transform="translate(${x} ${y}) scale(${a} ${b})">` + path('M0 6A6 6 0 0 1 6 0H24Q20 3 14 3Q12 8 6 8Q5 14 0 20Z', '#f2fdff', 'opacity=".85"') + '</g>').join('') + pane('none', st('#e6faff', 1.500));
 const fridge = lit => [casing, box(-43.500, -43.500, 87, 64, 9, '#8e8e8e'), cold(lit), box(-26, 21.500, 52, 7.500, 3.700, '#5c5c5c', st('#1c1c1c', 1.500))];
 port('PortFridge', 'IO_Fridge', [...fridge(false), band(false, '#fff', true)]); port('PortFridge', 'IO_Fridge_m', mask(false));
