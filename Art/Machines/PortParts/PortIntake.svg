@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<defs><linearGradient id="g242" x2="0" y2="1"><stop stop-color="#474747"/><stop offset="1" stop-color="#2c2c2c"/></linearGradient><radialGradient id="g243" r="0.5"><stop stop-color="#c46ae0"/><stop offset="1" stop-color="#c46ae0" stop-opacity="0"/></radialGradient></defs>
-<svg x="0" y="0" width="100" height="100" viewBox="-50 -50 100 100"><ellipse cx="0" cy="-6" rx="37.4" ry="36.6" fill="#8e8e8e" /><ellipse cx="0" cy="-2.5" rx="33.5" ry="32.5" fill="url(#g242)" /><ellipse cx="0" cy="-2.5" rx="33.5" ry="32.5" fill="#7a2a94" opacity=".45"/><ellipse cx="0" cy="-14" rx="27" ry="18" fill="url(#g243)" opacity=".55"/></svg>
+<defs><radialGradient id="g241" r="0.52"><stop stop-color="#a55bbd"/><stop offset="1" stop-color="#a55bbd" stop-opacity="0"/></radialGradient><radialGradient id="g242" r="0.5"><stop stop-color="#a55bbd"/><stop offset="1" stop-color="#a55bbd" stop-opacity="0"/></radialGradient></defs>
+<svg x="0" y="0" width="100" height="100" viewBox="-50 -50 100 100"><ellipse cx="0" cy="-2.5" rx="33.5" ry="32.5" fill="#1d1b22" /><ellipse cx="0" cy="-2.5" rx="33.5" ry="32.5" fill="url(#g241)" opacity=".34"/><ellipse cx="0" cy="-17" rx="27" ry="17" fill="url(#g242)" opacity=".4"/></svg>
 </svg>

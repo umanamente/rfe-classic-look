@@ -13,16 +13,18 @@ const casing = box(-49, -48.500, 98, 97, 15, '#000') + box(-45.500, -45, 91, 90,
 const bands = split => split ? [[-29, 26.8], [2.2, 26.8]] : [[-29, 58]];
 const band = (split, c, frame) => bands(split).map(([x, w]) => (frame ? box(x - 1.300, 33.700, w + 2.600, 12, 5, '#6a6a6a') : '') + box(x, 34.900, w, 9.500, 4, c)).join('');
 const mask = split => box(-50, -50, 100, 100, 0, '#000') + bands(split).map(([x, w]) => box(x, 34.900, w, 9.500, 4, '#f00')).join('');
-const well = color => oval(0, -6, 37.4, 36.6, '#8e8e8e') + oval(0, -2.500, 33.500, 32.500, shade('#474747', '#2c2c2c')) + (color ? oval(0, -2.500, 33.500, 32.500, color[0], 'opacity=".45"') + oval(0, -14, 27, 18, glow(color[1]), 'opacity=".55"') : '');
+const well = oval(0, -6, 37.4, 36.6, '#8e8e8e') + oval(0, -2.500, 33.500, 32.500, shade('#474747', '#2c2c2c'));
+// Light in the well. It shines in the dark, so the rim is no part of it.
+const light = color => oval(0, -2.500, 33.500, 32.500, '#1d1b22') + oval(0, -2.500, 33.500, 32.500, glow(color, .52), 'opacity=".34"') + oval(0, -17, 27, 17, glow(color), 'opacity=".4"');
 const pointer = input => { const s = input ? 3.600 : -3.600, d = `M-8.200 ${-36.900 - s}L0 ${-36.900 + s}L8.200 ${-36.900 - s}`; return line(d, '#000', 8) + line(d, input ? '#d98af0' : '#7dbdf5', 4.600); };
-const purple = ['#7a2a94', '#c46ae0'], blue = ['#22559e', '#5aa0ff'];
+const purple = '#a55bbd', blue = '#4a7fcc';
 for (const [look, name, split, color] of [['PortI', 'IO_Port', false, purple], ['PortII', 'IO_Advanced', true, blue]]) {
-  port(look, name, [casing, band(split, '#fff', true), well()]);
+  port(look, name, [casing, band(split, '#fff', true), well]);
   port(look, name + '_m', mask(split));
-  port(look, name + 'Icon', [casing, band(split, '#c9c9c9', true), well(color), pointer(!split)]);
+  port(look, name + 'Icon', [casing, band(split, '#c9c9c9', true), well, light(color), pointer(!split)]);
   port('PortParts', split ? 'PortBandSplit' : 'PortBand', band(split, '#fff'));
 }
-port('PortParts', 'PortIntake', well(purple)); port('PortParts', 'PortOutlet', well(blue)); port('PortParts', 'PortInMark', pointer(true)); port('PortParts', 'PortOutMark', pointer(false));
+port('PortParts', 'PortIntake', light(purple)); port('PortParts', 'PortOutlet', light(blue)); port('PortParts', 'PortInMark', pointer(true)); port('PortParts', 'PortOutMark', pointer(false));
 const pane = (fill, more = '') => box(-39, -39, 78, 55, 6, fill, more);
 const cold = lit => pane(lit ? shade('#8fd8ee', '#2f6f86') : shade('#3a4a50', '#5a6c73')) + (lit ? box(-30, -37, 60, 2.600, 1.300, '#eaffff') : '') + line('M-34 0H34', lit ? '#bff0fb' : '#7b8e95', 1.500);
 const frost = path('M-39 -33A6 6 0 0 1 -33 -39H-12L-39 -8Z', '#fff', 'opacity=".28"') + path('M-39 6L6 -39H14L-39 14Z', '#fff', 'opacity=".18"') + [[-39, 16, 1, -1], [39, 16, -1, -1], [39, -39, -1, 1]].map(([x, y, a, b]) => `<g transform="translate(${x} ${y}) scale(${a} ${b})">` + path('M0 6A6 6 0 0 1 6 0H24Q20 3 14 3Q12 8 6 8Q5 14 0 20Z', '#f2fdff', 'opacity=".85"') + '</g>').join('') + pane('none', st('#e6faff', 1.500));
