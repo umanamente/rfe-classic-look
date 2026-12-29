@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>animation</hide>
+  <layers>
+    <picture>
+      <source>{product}</source>
+      <area>30 32.5 40 40</area>
+      <visible>0 100-{progress} 100 100</visible>
+      <when>working problem</when>
+    </picture>
+    <picture>
+      <source>Gantry</source>
+      <area>10.83 10.83 78.33 65</area>
+      <when>idle broken off</when>
+    </picture>
+    <picture>
+      <source>Across</source>
+      <area>12.08 67.08-{progress}*0.37 75.83 5.83</area>
+      <fit>stretch</fit>
+      <when>working problem</when>
+    </picture>
+    <picture>
+      <source>Down</source>
+      <area>23.75+{swing}*0.47 12.92 5.83 60.83</area>
+      <fit>stretch</fit>
+      <when>working problem</when>
+    </picture>
+    <picture>
+      <source>Nozzle</source>
+      <area>20.42+{swing}*0.47 64.17-{progress}*0.37 12.5 11.67</area>
+      <fit>stretch</fit>
+      <when>working problem</when>
+    </picture>
+    <picture>
+      <area>80.83 81.67 9.17 1.67</area>
+      <color>#3fe02c</color>
+      <when>idle working problem</when>
+    </picture>
+    <picture>
+      <area>69.17 81.67 9.17 1.67</area>
+      <color>#ff3020</color>
+      <when>broken</when>
+    </picture>
+    <text>
+      <text>{progress}%</text>
+      <area>41.67 81.25 21.67 7.15</area>
+      <font>VT323</font>
+      <color>#e8a05a</color>
+      <when>working</when>
+    </text>
+    <picture>
+      <area>42.58 88.95 19.38 1.19</area>
+      <color>#e8a05a</color>
+      <visible>0 0 {progress} 100</visible>
+      <when>working</when>
+    </picture>
+  </layers>
+</Machine>

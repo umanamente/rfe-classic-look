@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>screen signal</hide>
+  <layers>
+    <picture>
+      <source>Code</source>
+      <area>71.88 83.98 21.09 10.55</area>
+      <when>idle problem</when>
+    </picture>
+    <picture>
+      <source>{product}</source>
+      <area>73.05 85.16 8.2 8.2</area>
+      <when>working</when>
+    </picture>
+    <text>
+      <text>{progress}%</text>
+      <area>81.25 85.16 10.55 6.4</area>
+      <font>VT323</font>
+      <color>#5f7f8c</color>
+      <when>working</when>
+    </text>
+    <picture>
+      <area>82.07 92.05 8.5 1.07</area>
+      <color>#5f7f8c</color>
+      <visible>0 0 {progress} 100</visible>
+      <when>working</when>
+    </picture>
+  </layers>
+</Machine>

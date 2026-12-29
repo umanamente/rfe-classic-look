@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>animation</hide>
+  <layers>
+    <picture>
+      <source>Fire</source>
+      <area>33.08 73.05 32.58 7.52</area>
+      <fit>stretch</fit>
+      <when>working</when>
+    </picture>
+  </layers>
+</Machine>

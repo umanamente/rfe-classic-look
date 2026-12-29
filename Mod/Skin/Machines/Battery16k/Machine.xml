@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>meter readout glow</hide>
+  <layers>
+    <picture>
+      <source>ChargeNorth</source>
+      <area>5.86 15.63 88.28 61.72</area>
+      <fit>stretch</fit>
+      <visible>0 100-{charge} 100 100</visible>
+      <side>north south</side>
+    </picture>
+    <text>
+      <text>{stored}</text>
+      <area>68.36 86.72 28.91 10.94</area>
+      <align>right</align>
+      <side>north south</side>
+    </text>
+    <picture>
+      <source>ChargeEast</source>
+      <area>11.72 7.81 76.56 80.86</area>
+      <fit>stretch</fit>
+      <visible>0 100-{charge} 100 100</visible>
+      <side>east</side>
+    </picture>
+    <text>
+      <text>{stored}</text>
+      <area>36.72 93.36 57.81 5.47</area>
+      <align>right</align>
+      <side>east</side>
+    </text>
+  </layers>
+</Machine>

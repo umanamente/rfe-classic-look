@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>animation</hide>
+  <layers>
+    <picture>
+      <source>Heat</source>
+      <area>29.58 21.25 40.83 33.33</area>
+      <fit>stretch</fit>
+      <when>working</when>
+    </picture>
+    <picture>
+      <area>35 87.5 4.58 2.08</area>
+      <color>#3fe02c</color>
+      <when>idle working problem</when>
+    </picture>
+    <picture>
+      <area>35 83.75 4.58 2.08</area>
+      <color>#ff3020</color>
+      <when>broken</when>
+    </picture>
+    <picture>
+      <source>{product}</source>
+      <area>8.33 84.58 9.17 9.17</area>
+      <when>working</when>
+    </picture>
+    <text>
+      <text>{progress}%</text>
+      <area>17.5 84.58 14.17 7.15</area>
+      <font>VT323</font>
+      <color>#ffb060</color>
+      <when>working</when>
+    </text>
+    <picture>
+      <area>18.42 92.28 11.88 1.19</area>
+      <color>#ffb060</color>
+      <visible>0 0 {progress} 100</visible>
+      <when>working</when>
+    </picture>
+  </layers>
+</Machine>

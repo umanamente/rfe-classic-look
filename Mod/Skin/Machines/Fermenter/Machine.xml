@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>animation</hide>
+  <layers>
+    <picture>
+      <area>44.58 45.83 2.92 4.58</area>
+      <color>#3fe02c</color>
+      <when>idle working problem</when>
+    </picture>
+    <picture>
+      <area>50.83 45.83 2.92 4.58</area>
+      <color>#ff3020</color>
+      <when>broken</when>
+    </picture>
+    <picture>
+      <area>40.83 21.67 17.5 2.08</area>
+      <color>#2a2a2a</color>
+      <when>working</when>
+    </picture>
+    <picture>
+      <area>40.83 21.67 17.5 2.08</area>
+      <color>#e8a02c</color>
+      <visible>0 0 {progress} 100</visible>
+      <when>working</when>
+    </picture>
+    <text>
+      <text>{progress}%</text>
+      <area>40.83 25.83 17.5 7.5</area>
+      <font>VT323</font>
+      <color>#1f1f1f</color>
+      <when>working</when>
+    </text>
+  </layers>
+</Machine>

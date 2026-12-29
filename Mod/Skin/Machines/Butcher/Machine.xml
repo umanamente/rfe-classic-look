@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>animation</hide>
+  <layers>
+    <picture>
+      <area>24.4 70.8 2.4 2.4</area>
+      <color>#ff3020</color>
+      <when>broken</when>
+    </picture>
+  </layers>
+</Machine>

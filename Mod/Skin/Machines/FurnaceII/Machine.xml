@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>animation</hide>
+  <layers>
+    <picture>
+      <source>Rods</source>
+      <area>20 13.33 61.67 45</area>
+      <fit>stretch</fit>
+      <when>working</when>
+    </picture>
+    <picture>
+      <area>10.42 71.25 6.67 2.5</area>
+      <color>#3fe02c</color>
+      <when>idle working problem</when>
+    </picture>
+    <picture>
+      <area>82.92 71.25 6.67 2.5</area>
+      <color>#ff3020</color>
+      <when>broken</when>
+    </picture>
+    <picture>
+      <area>25.83 71.25 48.33 2.08</area>
+      <color>#262626</color>
+      <when>idle working problem broken off</when>
+    </picture>
+    <picture>
+      <area>25.83 71.25 48.33 2.08</area>
+      <color>#ff9a3c</color>
+      <visible>0 0 {progress} 100</visible>
+      <when>working</when>
+    </picture>
+  </layers>
+</Machine>

@@ -1,0 +1,11 @@
+{
+  "name": "rfe-classic-look",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node Art/build.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}

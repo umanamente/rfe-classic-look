@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>animation</hide>
+  <layers>
+    <picture>
+      <source>Fluid</source>
+      <area>35 9.17 30 67.5</area>
+      <fit>stretch</fit>
+      <visible>0 100-{progress} 100 100</visible>
+      <when>working</when>
+    </picture>
+    <text>
+      <text>{progress}%</text>
+      <area>35 82.08 30 5.83</area>
+      <font>VT323</font>
+      <color>#ffffff</color>
+      <when>working</when>
+    </text>
+  </layers>
+</Machine>

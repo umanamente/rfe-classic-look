@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>screen</hide>
+  <layers>
+    <picture>
+      <source>Gear</source>
+      <area>46.09 37.5 21.09 21.09</area>
+      <rotate>0+{progress}*18</rotate>
+      <side>north</side>
+      <when>idle working problem broken off</when>
+    </picture>
+    <picture>
+      <source>Gear</source>
+      <area>31.25 44.34 14.45 14.45</area>
+      <rotate>11-{progress}*18</rotate>
+      <side>north</side>
+      <when>idle working problem broken off</when>
+    </picture>
+    <picture>
+      <source>Gear</source>
+      <area>38.67 56.45 17.58 17.58</area>
+      <rotate>14-{progress}*18</rotate>
+      <side>north</side>
+      <when>idle working problem broken off</when>
+    </picture>
+    <picture>
+      <area>14.45 73.44 71.09 1.56</area>
+      <visible>0 0 {progress} 100</visible>
+      <side>north</side>
+      <when>working</when>
+    </picture>
+    <picture>
+      <source>Gear</source>
+      <area>33.79 21.88 25.78 25.78</area>
+      <rotate>0+{progress}*18</rotate>
+      <side>east</side>
+      <when>idle working problem broken off</when>
+    </picture>
+    <picture>
+      <source>Gear</source>
+      <area>16.41 30.27 17.19 17.19</area>
+      <rotate>11-{progress}*18</rotate>
+      <side>east</side>
+      <when>idle working problem broken off</when>
+    </picture>
+    <picture>
+      <source>Gear</source>
+      <area>25.39 44.14 21.09 21.09</area>
+      <rotate>14-{progress}*18</rotate>
+      <side>east</side>
+      <when>idle working problem broken off</when>
+    </picture>
+    <picture>
+      <area>14.26 73.24 49.22 1.56</area>
+      <visible>0 0 {progress} 100</visible>
+      <side>east</side>
+      <when>working</when>
+    </picture>
+    <picture>
+      <source>Gear</source>
+      <area>46.88 14.26 21.09 21.09</area>
+      <rotate>0+{progress}*18</rotate>
+      <side>south</side>
+      <when>idle working problem broken off</when>
+    </picture>
+    <picture>
+      <source>Gear</source>
+      <area>32.03 21.09 14.45 14.45</area>
+      <rotate>11-{progress}*18</rotate>
+      <side>south</side>
+      <when>idle working problem broken off</when>
+    </picture>
+    <picture>
+      <source>Gear</source>
+      <area>39.45 33.01 17.58 17.58</area>
+      <rotate>14-{progress}*18</rotate>
+      <side>south</side>
+      <when>idle working problem broken off</when>
+    </picture>
+    <picture>
+      <area>14.45 50 71.09 1.56</area>
+      <visible>0 0 {progress} 100</visible>
+      <side>south</side>
+      <when>working</when>
+    </picture>
+  </layers>
+</Machine>

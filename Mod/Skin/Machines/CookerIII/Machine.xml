@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>animation</hide>
+  <layers>
+    <picture>
+      <source>{product}</source>
+      <area>6.67 62.5 11.25 11.25</area>
+      <when>working</when>
+    </picture>
+    <text>
+      <text>{progress}%</text>
+      <area>17.92 62.5 14.58 8.78</area>
+      <font>VT323</font>
+      <color>#a8dcff</color>
+      <when>working</when>
+    </text>
+    <picture>
+      <area>19.04 71.95 11.77 1.46</area>
+      <color>#a8dcff</color>
+      <visible>0 0 {progress} 100</visible>
+      <when>working</when>
+    </picture>
+    <picture>
+      <source>Heat</source>
+      <area>65 40 5.83 18.33</area>
+      <fit>stretch</fit>
+      <when>working</when>
+    </picture>
+    <picture>
+      <source>Heat</source>
+      <area>74.17 40 5.83 18.33</area>
+      <fit>stretch</fit>
+      <when>working</when>
+    </picture>
+  </layers>
+</Machine>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 256">
+<rect x="1" y="1" width="510" height="254" rx="14" fill="#000"/>
+<rect x="5" y="5" width="502" height="246" rx="11" fill="#868686"/>
+<rect x="5" y="5" width="502" height="215" rx="11" fill="#c2c2c2"/>
+<rect x="30" y="26" width="452" height="172" rx="8" fill="#858585"/>
+<rect x="30" y="50" width="452" height="148" rx="8" fill="#a9a9a9"/>
+<rect x="47.2" y="46" width="57.6" height="146" rx="6" fill="#4b5357" stroke="#5d6b70" stroke-width="3"/><rect x="119.2" y="46" width="57.6" height="146" rx="6" fill="#4b5357" stroke="#5d6b70" stroke-width="3"/><rect x="191.2" y="46" width="57.6" height="146" rx="6" fill="#4b5357" stroke="#5d6b70" stroke-width="3"/><rect x="263.2" y="46" width="57.6" height="146" rx="6" fill="#4b5357" stroke="#5d6b70" stroke-width="3"/><rect x="335.2" y="46" width="57.6" height="146" rx="6" fill="#4b5357" stroke="#5d6b70" stroke-width="3"/><rect x="407.2" y="46" width="57.6" height="146" rx="6" fill="#4b5357" stroke="#5d6b70" stroke-width="3"/>
+<rect x="25" y="229" width="44" height="4.6" rx="2" fill="#e04a38"/><rect x="25" y="236" width="44" height="4.6" rx="2" fill="#4a4a4a"/>
+<g transform="translate(256 118) scale(1.011764705882353)"><path d="M-60 -72L-68 -34L-52 -12L-70 22L-56 78M2 -72L10 -24L-8 4L8 76M64 -72L54 -42L72 -20" fill="none" stroke="#1f2426" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="34" rx="30" ry="40" fill="#141414" opacity=".6"/></g>
+</svg>

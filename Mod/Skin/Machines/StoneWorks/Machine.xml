@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>animation</hide>
+  <layers>
+    <picture>
+      <source>Pill</source>
+      <area>5.8 84.2 5.2 2.6</area>
+      <when>idle working problem</when>
+    </picture>
+    <picture>
+      <source>Dot</source>
+      <area>13.3 84.1 2.6 2.6</area>
+      <when>idle working problem</when>
+    </picture>
+    <picture>
+      <source>Dot</source>
+      <area>18.1 84.1 2.6 2.6</area>
+      <when>idle working problem</when>
+    </picture>
+  </layers>
+</Machine>

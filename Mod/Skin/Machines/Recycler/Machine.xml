@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>animation</hide>
+  <layers>
+    <picture>
+      <source>Chamber</source>
+      <area>25.4 30.8 49.2 30</area>
+      <fit>stretch</fit>
+      <when>working</when>
+    </picture>
+    <picture>
+      <source>BackLeft</source>
+      <area>23.6 31.4 28.8 28.8</area>
+      <rotate>25.714+{turn}*1.02857</rotate>
+      <when>working</when>
+    </picture>
+    <picture>
+      <source>BackRight</source>
+      <area>47.6 31.4 28.8 28.8</area>
+      <rotate>-51.429-{turn}*1.02857</rotate>
+      <when>working</when>
+    </picture>
+    <picture>
+      <source>FrontLeft</source>
+      <area>23.6 31.4 28.8 28.8</area>
+      <rotate>0.000+{turn}*1.02857</rotate>
+      <when>working</when>
+    </picture>
+    <picture>
+      <source>FrontRight</source>
+      <area>47.6 31.4 28.8 28.8</area>
+      <rotate>-25.714-{turn}*1.02857</rotate>
+      <when>working</when>
+    </picture>
+    <picture>
+      <area>5.6 83.6 8 1.2</area>
+      <color>#5fe045</color>
+      <when>idle working problem</when>
+    </picture>
+    <picture>
+      <area>15.2 83.6 8 1.2</area>
+      <color>#ff3020</color>
+      <when>broken</when>
+    </picture>
+  </layers>
+</Machine>

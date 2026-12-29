@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Machine>
+  <hide>meter readout glow</hide>
+  <layers>
+    <picture>
+      <source>Charge</source>
+      <area>11.72 15.63 76.56 61.72</area>
+      <fit>stretch</fit>
+      <visible>0 100-{charge} 100 100</visible>
+    </picture>
+    <text>
+      <text>{stored}</text>
+      <area>36.72 86.72 57.81 10.94</area>
+      <align>right</align>
+    </text>
+  </layers>
+</Machine>
