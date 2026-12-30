@@ -1,6 +1,7 @@
 {
   "name": "rfe-classic-look",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "node Art/build.mjs"

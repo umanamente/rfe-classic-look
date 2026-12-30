@@ -24,4 +24,4 @@ To see the machines at work, drop the folder `Mod` on `Start.cmd` of the [Pack S
 
 ## License
 
-The designs follow Project RimFactory and Project RimFactory Revived, see [LICENSE](LICENSE) and [CREDITS.txt](Mod/CREDITS.txt).
+[MIT](LICENSE). It covers the drawings, the pictures and the changed shaders in this repository, and not the mod. The designs follow Project RimFactory and Project RimFactory Revived, see [CREDITS.txt](Mod/CREDITS.txt).
