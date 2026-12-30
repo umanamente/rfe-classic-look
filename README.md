@@ -2,10 +2,30 @@
 
 A retexture pack for [RimFactory Evolved](https://github.com/umanamente/rimfactory-evolved). It shows the machines in the look of Project RimFactory Revived, drawn again in a higher resolution.
 
+![The same factory in the look of the mod and in Classic Look](Pictures/both-looks.jpg)
+
+| | |
+|---|---|
+| ![Workshop](Pictures/workshop.jpg) | ![Mine](Pictures/mine.jpg) |
+| ![Field and kitchen](Pictures/kitchen.jpg) | ![Ranch](Pictures/ranch.jpg) |
+
+## Choose the look
+
+Retexture packs need version 1.4.0 of RimFactory Evolved. Enable the pack in the mod list, select a machine and click the palette:
+
+![The palette button in the panel of a machine](Pictures/palette-button.jpg)
+
+The window "Machine looks" opens with this machine. Choose the pack for it, or select "All machines" at the top of the list to give the whole factory the look.
+
+![The window Machine looks](Pictures/machine-looks.jpg)
+
+## Folders
+
 | Folder | Content |
 |---|---|
 | `Mod/` | The pack. Only this folder goes to Steam |
 | `Art/Machines/` | The SVG drawing of each picture |
+| `Pictures/` | The screenshots on this page |
 | `Art/groups/`, `Art/lib.mjs` | The shapes that the drawings are made of |
 
 ## Change a picture
