@@ -2,6 +2,8 @@
 
 A retexture pack for [RimFactory Evolved](https://github.com/umanamente/rimfactory-evolved). It shows the machines in the look of Project RimFactory Revived, drawn again in a higher resolution.
 
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866131066"><img src="Pictures/install-on-steam.png" alt="Install on Steam" width="300"></a>
+
 ![The same factory in the look of the mod and in Classic Look](Pictures/both-looks.jpg)
 
 | | |
