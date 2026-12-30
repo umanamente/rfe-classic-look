@@ -1,10 +1,14 @@
-name: Check the pack
+name: Check the pack and send it to Steam
 
+# Every change is checked. A change of Mod/ in main also goes to the Workshop item at once, with the commit titles as the change note.
+# Run it by hand on main to send the pack again. Only the files and the change note are sent: the page and its visibility stay as they are.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      note: { description: The change note on Steam, type: string, default: Maintenance update. }
 
 permissions:
   contents: read
@@ -13,8 +17,87 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      send: ${{ steps.changes.outputs.send }}
     steps:
       - uses: actions/checkout@v7
-        with: { persist-credentials: false }
+        with: { fetch-depth: 0, persist-credentials: false }
       - uses: umanamente/rfe-pack-studio@v1
         with: { pack: Mod }
+
+      - name: Look for changes of the pack
+        id: changes
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          BEFORE: ${{ github.event.before }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            git cat-file -e "$BEFORE^{commit}" 2> /dev/null || BEFORE=HEAD^
+            NOTE=$(git log --reverse --no-merges --format='- %s' "$BEFORE..HEAD" -- Mod)
+            if git diff --quiet "$BEFORE" HEAD -- Mod; then echo "Mod/ has no changes, nothing goes to Steam." >> "$GITHUB_STEP_SUMMARY"; exit; fi
+          fi
+          mkdir "$RUNNER_TEMP/item"
+          cp -r Mod "$RUNNER_TEMP/item/Mod"
+          # The game uses this file to recognize the Workshop copy of the pack.
+          grep -qx 3866131066 Mod/About/PublishedFileId.txt
+          printf '%s\n' "$NOTE" > "$RUNNER_TEMP/item/note.txt"
+          echo "send=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: steps.changes.outputs.send
+        with: { name: ClassicLook, path: '${{ runner.temp }}/item', retention-days: 7 }
+
+  steam:
+    needs: check
+    if: needs.check.outputs.send
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: { group: steam, cancel-in-progress: false }
+    env:
+      ITEM: '3866131066'
+      STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+      STEAM_CONFIG_VDF: ${{ secrets.STEAM_CONFIG_VDF }}
+    steps:
+      - name: Look for the Steam sign-in
+        run: |
+          if [ -n "$STEAM_USERNAME" ] && [ -n "$STEAM_CONFIG_VDF" ]; then exit; fi
+          echo "::error title=Not sent to Steam::The secrets STEAM_USERNAME and STEAM_CONFIG_VDF are missing. See README.md."
+          exit 1
+
+      - uses: actions/download-artifact@v8
+        with: { name: ClassicLook, path: item }
+
+      - name: Describe the update
+        run: |
+          # A straight quotation mark ends a value of this format.
+          note=$(head -c 7000 item/note.txt | tr '"\\' "'/")
+          printf '"workshopitem"\n{\n  "appid" "294100"\n  "publishedfileid" "%s"\n  "contentfolder" "%s"\n  "changenote" "%s"\n}\n' "$ITEM" "$PWD/item/Mod" "$note" | tee item.vdf
+
+      - name: Install steamcmd
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lib32gcc-s1
+          mkdir "$HOME/steamcmd"
+          curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar -xz -C "$HOME/steamcmd"
+          # The first start only updates steamcmd itself.
+          "$HOME/steamcmd/steamcmd.sh" +quit || "$HOME/steamcmd/steamcmd.sh" +quit
+
+      - name: Upload to the Workshop
+        run: |
+          # steamcmd uses either folder, depending on its version.
+          for folder in "$HOME/Steam" "$HOME/.local/share/Steam"; do
+            mkdir -p "$folder/config"
+            (umask 077; printf %s "$STEAM_CONFIG_VDF" | base64 -d > "$folder/config/config.vdf")
+          done
+          log="$RUNNER_TEMP/steam.log"
+          # Without a saved sign-in steamcmd asks for a password. The closed input makes it stop instead.
+          timeout 20m "$HOME/steamcmd/steamcmd.sh" +login "$STEAM_USERNAME" +workshop_build_item "$PWD/item.vdf" +quit < /dev/null 2>&1 | tee "$log" || true
+          # The exit code of steamcmd is not reliable, its answer is.
+          if grep -q "ERROR!" "$log" || ! grep -q "Success\." "$log"; then
+            echo "::error title=Steam refused the upload::See the log above. If it mentions the login, renew STEAM_CONFIG_VDF. See README.md."
+            exit 1
+          fi
+          echo "The pack is on Steam: https://steamcommunity.com/sharedfiles/filedetails/?id=$ITEM" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the sign-in
+        if: always()
+        run: rm -rf "$HOME/Steam" "$HOME/.local/share/Steam"

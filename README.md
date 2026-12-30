@@ -44,6 +44,14 @@ The build needs [Node.js](https://nodejs.org) 22 and a clone of the mod in `../R
 
 To see the machines at work, drop the folder `Mod` on `Start.cmd` of the [Pack Studio](https://github.com/umanamente/rfe-pack-studio).
 
+## Send to Steam
+
+Every change of `Mod/` in `main` is checked and goes to the [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3866131066) at once. The commit titles become the change note, so write them for players. If a change needs a newer version of the mod, release the mod first.
+
+The upload needs two repository secrets: `STEAM_USERNAME` and `STEAM_CONFIG_VDF`, the base64 text of `config/config.vdf` from a steamcmd that has signed in. This file gives access to the Steam account. Keep it out of the repository, chats and logs. When Steam refuses the login, renew it and run the workflow **Check the pack and send it to Steam** again.
+
+The texts and the gallery of the page are in the [repository of the website](https://github.com/umanamente/rfe/tree/main/publications/steam-workshop/classic).
+
 ## License
 
 [MIT](LICENSE). It covers the drawings, the pictures and the changed shaders in this repository, and not the mod. The designs follow Project RimFactory and Project RimFactory Revived, see [CREDITS.txt](Mod/CREDITS.txt).
