@@ -4,6 +4,8 @@ A retexture pack for [RimFactory Evolved](https://github.com/umanamente/rimfacto
 
 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866131066"><img src="Pictures/install-on-steam.png" alt="Install on Steam" width="300"></a>
 
+Without Steam: download the ZIP file of the [latest release](https://github.com/umanamente/rfe-classic-look/releases/latest) and unpack it into the folder `Mods` of the game.
+
 ![The same factory in the look of the mod and in Classic Look](Pictures/both-looks.jpg)
 
 | | |
@@ -44,11 +46,21 @@ The build needs [Node.js](https://nodejs.org) 22 and a clone of the mod in `../R
 
 To see the machines at work, drop the folder `Mod` on `Start.cmd` of the [Pack Studio](https://github.com/umanamente/rfe-pack-studio).
 
-## Send to Steam
+## Release
 
-Every change of `Mod/` in `main` is checked and goes to the [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3866131066) at once. The commit titles become the change note, so write them for players. If a change needs a newer version of the mod, release the mod first.
+Every change of `Mod/` in `main` is checked and becomes a version at once: a [release](https://github.com/umanamente/rfe-classic-look/releases) with a ZIP file and an update of the [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3866131066). If a change needs a newer version of the mod, release the mod first.
 
-The upload needs two repository secrets: `STEAM_USERNAME` and `STEAM_CONFIG_VDF`, the base64 text of `config/config.vdf` from a steamcmd that has signed in. This file gives access to the Steam account. Keep it out of the repository, chats and logs. When Steam refuses the login, renew it and run the workflow **Check the pack and send it to Steam** again.
+The commit titles become the change note, so write them for players. They also choose the number:
+
+| Title | Version |
+|---|---|
+| `Dim the light of the ports` | 1.0.0 to 1.0.1 |
+| `feat: draw the new printer` | 1.0.1 to 1.1.0 |
+| `feat!: draw all belts again` | 1.1.0 to 2.0.0 |
+
+To write the note yourself, run the workflow **Check the pack and release it** by hand. The source keeps the version 0.0.0, the release writes the real one.
+
+The upload needs two repository secrets: `STEAM_USERNAME` and `STEAM_CONFIG_VDF`, the base64 text of `config/config.vdf` from a steamcmd that has signed in. This file gives access to the Steam account. Keep it out of the repository, chats and logs. When Steam refuses the login, renew it and choose **Re-run failed jobs** in that run.
 
 The texts and the gallery of the page are in the [repository of the website](https://github.com/umanamente/rfe/tree/main/publications/steam-workshop/classic).
 

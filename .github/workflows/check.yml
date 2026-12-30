@@ -1,58 +1,87 @@
-name: Check the pack and send it to Steam
+name: Check the pack and release it
 
-# Every change is checked. A change of Mod/ in main also goes to the Workshop item at once, with the commit titles as the change note.
-# Run it by hand on main to send the pack again. Only the files and the change note are sent: the page and its visibility stay as they are.
+# Every change is checked. A change of Mod/ in main also becomes a version: a GitHub release with a ZIP file and an update
+# of the Workshop item. The commit titles are the change note. On Steam only the files and the note change, not the page.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
-      note: { description: The change note on Steam, type: string, default: Maintenance update. }
+      bump:
+        description: Which number to raise. "auto" follows the commit titles
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+      note: { description: The change note. Empty means the commit titles, type: string }
 
 permissions:
   contents: read
+
+# Two releases at the same time would choose the same number.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      send: ${{ steps.changes.outputs.send }}
+      version: ${{ steps.plan.outputs.version }}
+      note: ${{ steps.plan.outputs.note }}
     steps:
+      # The version is counted from the last tag, so the whole history is needed.
       - uses: actions/checkout@v7
         with: { fetch-depth: 0, persist-credentials: false }
       - uses: umanamente/rfe-pack-studio@v1
         with: { pack: Mod }
 
-      - name: Look for changes of the pack
-        id: changes
+      - name: Choose the version
+        id: plan
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash # Stops at an error before the pipe.
         env:
-          BEFORE: ${{ github.event.before }}
+          BUMP: ${{ inputs.bump || 'auto' }}
           NOTE: ${{ inputs.note }}
+        run: python3 -B .github/version.py --bump "$BUMP" --note "$NOTE" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Write the version into the pack
+        if: steps.plan.outputs.version
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = push ]; then
-            git cat-file -e "$BEFORE^{commit}" 2> /dev/null || BEFORE=HEAD^
-            NOTE=$(git log --reverse --no-merges --format='- %s' "$BEFORE..HEAD" -- Mod)
-            if git diff --quiet "$BEFORE" HEAD -- Mod; then echo "Mod/ has no changes, nothing goes to Steam." >> "$GITHUB_STEP_SUMMARY"; exit; fi
-          fi
-          mkdir "$RUNNER_TEMP/item"
-          cp -r Mod "$RUNNER_TEMP/item/Mod"
+          sed -i "s|<modVersion>[^<]*</modVersion>|<modVersion>$VERSION</modVersion>|" Mod/About/About.xml
+          grep -q "<modVersion>$VERSION</modVersion>" Mod/About/About.xml
           # The game uses this file to recognize the Workshop copy of the pack.
           grep -qx 3866131066 Mod/About/PublishedFileId.txt
-          printf '%s\n' "$NOTE" > "$RUNNER_TEMP/item/note.txt"
-          echo "send=true" >> "$GITHUB_OUTPUT"
+          cp -r Mod "$RUNNER_TEMP/RimFactoryEvolvedClassic"
+          cd "$RUNNER_TEMP" && zip -qr "ClassicLook-v$VERSION.zip" RimFactoryEvolvedClassic
       - uses: actions/upload-artifact@v7
-        if: steps.changes.outputs.send
-        with: { name: ClassicLook, path: '${{ runner.temp }}/item', retention-days: 7 }
+        if: steps.plan.outputs.version
+        with: { name: ClassicLook, path: '${{ runner.temp }}/ClassicLook-*.zip', retention-days: 7, compression-level: 0 }
+
+  release:
+    needs: check
+    if: needs.check.outputs.version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: ClassicLook }
+      - name: Create the tag and the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.check.outputs.version }}
+          NOTE: ${{ needs.check.outputs.note }}
+        run: gh release create "$TAG" "ClassicLook-$TAG.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Classic Look $TAG" --notes "$NOTE"
 
   steam:
-    needs: check
-    if: needs.check.outputs.send
+    needs: [check, release]
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    concurrency: { group: steam, cancel-in-progress: false }
     env:
       ITEM: '3866131066'
       STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
@@ -65,13 +94,17 @@ jobs:
           exit 1
 
       - uses: actions/download-artifact@v8
-        with: { name: ClassicLook, path: item }
+        with: { name: ClassicLook }
 
       - name: Describe the update
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+          NOTE: ${{ needs.check.outputs.note }}
         run: |
+          unzip -q "ClassicLook-v$VERSION.zip"
           # A straight quotation mark ends a value of this format.
-          note=$(head -c 7000 item/note.txt | tr '"\\' "'/")
-          printf '"workshopitem"\n{\n  "appid" "294100"\n  "publishedfileid" "%s"\n  "contentfolder" "%s"\n  "changenote" "%s"\n}\n' "$ITEM" "$PWD/item/Mod" "$note" | tee item.vdf
+          note=$(printf 'Classic Look %s\n\n%s' "$VERSION" "$NOTE" | head -c 7000 | tr '"\\' "'/")
+          printf '"workshopitem"\n{\n  "appid" "294100"\n  "publishedfileid" "%s"\n  "contentfolder" "%s"\n  "changenote" "%s"\n}\n' "$ITEM" "$PWD/RimFactoryEvolvedClassic" "$note" | tee item.vdf
 
       - name: Install steamcmd
         run: |

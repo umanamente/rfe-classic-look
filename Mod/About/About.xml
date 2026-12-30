@@ -3,6 +3,7 @@
   <name>RimFactory Evolved: Classic Look</name>
   <author>umanamente</author>
   <packageId>umanamente.rfe.classic</packageId>
+  <modVersion>0.0.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
