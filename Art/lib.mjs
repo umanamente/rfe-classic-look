@@ -73,7 +73,7 @@ const files = [], texts = [], shaders = [];
 /** Adds the fragment stage of a shader of the mod. */
 export const shader = (look, name, code) => shaders.push([look, name, code.trim() + '\n']);
 /** Adds a picture. The view is its size in the units of the shapes, px the width of the PNG file. */
-export const add = (look, name, body, view, px) => files.push({ look, name, body: [body].flat(9).filter(Boolean).join('\n'), view: [view].flat(), px });
+export const add = (look, name, body, view, px, art = `Machines/${look}`, to = `Skin/Machines/${look}`) => files.push({ art, to, name, body: [body].flat(9).filter(Boolean).join('\n'), view: [view].flat(), px });
 /** Adds the Machine.xml of a look. */
 export const layout = (look, hide, layers = [], sockets = '') => texts.push([look, `<?xml version="1.0" encoding="utf-8"?>\n<Machine>\n${hide ? `  <hide>${hide}</hide>\n` : ''}${sockets ? `  <sockets>${sockets}</sockets>\n` : ''}${layers.length ? `  <layers>\n${layers.join('\n')}\n  </layers>\n` : ''}</Machine>\n`]);
 /** A layer. The area is given in the units of the picture. */
@@ -93,12 +93,12 @@ export const lamps = (view, a, b, ok = '#3fe02c', bad = '#ff3020') => [
 
 /** Writes the SVG files and the files of the pack. */
 export async function write(art, pack) {
-  await Promise.all(files.map(async ({ look, name, body, view: [w, h = w], px }) => {
+  await Promise.all(files.map(async ({ art: drawing, to, name, body, view: [w, h = w], px }) => {
     const used = defs.filter(([id]) => body.includes(`(#${id})`)).map(d => d[1]).join('');
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">\n${used ? `<defs>${used}</defs>\n` : ''}${body}\n</svg>\n`;
-    mkdirSync(`${art}/${look}`, { recursive: true }); mkdirSync(`${pack}/Skin/Machines/${look}`, { recursive: true });
-    writeFileSync(`${art}/${look}/${name}.svg`, svg);
-    await sharp(Buffer.from(svg), { density: Math.min(2400, 72 * px / w * 2) }).resize(px, Math.round(px * h / w), { fit: 'fill' }).png({ compressionLevel: 9 }).toFile(`${pack}/Skin/Machines/${look}/${name}.png`);
+    mkdirSync(`${art}/${drawing}`, { recursive: true }); mkdirSync(`${pack}/${to}`, { recursive: true });
+    writeFileSync(`${art}/${drawing}/${name}.svg`, svg);
+    await sharp(Buffer.from(svg), { density: Math.min(2400, 72 * px / w * 2) }).resize(px, Math.round(px * h / w), { fit: 'fill' }).png({ compressionLevel: 9 }).toFile(`${pack}/${to}/${name}.png`);
   }));
   for (const [look, text] of texts) { mkdirSync(`${pack}/Skin/Machines/${look}`, { recursive: true }); writeFileSync(`${pack}/Skin/Machines/${look}/Machine.xml`, text); }
   for (const [look, name, code] of shaders) { mkdirSync(`${pack}/Skin/Machines/${look}`, { recursive: true }); writeFileSync(`${pack}/Skin/Machines/${look}/${name}.frag.glsl`, code); }

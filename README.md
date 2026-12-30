@@ -24,13 +24,13 @@ The window "Machine looks" opens with this machine. Choose the pack for it, or s
 | Folder | Content |
 |---|---|
 | `Mod/` | The pack. Only this folder goes to Steam |
-| `Art/Machines/` | The SVG drawing of each picture |
+| `Art/Machines/`, `Art/ModIcon.svg` | The SVG drawing of each picture and of the icon |
 | `Pictures/` | The screenshots on this page |
 | `Art/groups/`, `Art/lib.mjs` | The shapes that the drawings are made of |
 
 ## Change a picture
 
-The build overwrites the SVG files, the pictures, the shaders and every `Machine.xml` in `Mod/Skin`. Change the shape in `Art/groups` and build again:
+The build overwrites the SVG files, the pictures, the shaders and every `Machine.xml` in `Mod/Skin`, and the icon in `Mod/About`. Change the shape in `Art/groups` and build again:
 
 ```sh
 npm install
