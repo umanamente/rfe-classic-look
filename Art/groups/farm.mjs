@@ -58,6 +58,8 @@ add('SprinklerI', 'CultivatorTools_Sprinkler', pond + pole('#d9d9d9', shade('#6a
 add('SprinklerII', 'CultivatorTools_SprinklerSpacer', pond + pole('#fff', shade('#7a7a7a', '#a5a5a5'), lamp(131, 50, '#2ee61a', 21, 5) + mini(128, 62, 60, 27, '#8fc4ff') + range(6, i => box(119 + i % 3 * 33, 117 + (i / 3 | 0) * 26, 15, 15, 4, '#6b6b6b'))), 320, 320);
 
 // Animal stations, 240 units wide. The hay is drawn into the trough, the hose leaves the machine at the sides.
+// Two openings on each side. The middle of the case is hollow, so the arms cannot start there.
+const openings = [[16, 120], [16, 165.7], [224, 120], [224, 165.7]].map(([x, y]) => at(x, y, box(-17, -18, 34, 36, 8, '#000') + box(-13, -14, 26, 28, 5, '#a0a0a0') + box(-13, -14, 26, 6, 3, '#cfcfcf') + box(-8, -9.5, 16, 19, 6, '#141414') + box(-8, -9.5, 16, 4, 2, '#3c3c3c'), 0, .84)).join('');
 const trough = box(14, 10, 212, 38, 7, '#2b2b2b') + box(17, 14, 206, 32, 5, '#474747');
 const cow = c => path('M-13 -8C-22 -14 -26 -10 -27 -4C-22 1 -17 1 -13 -2ZM13 -8C22 -14 26 -10 27 -4C22 1 17 1 13 -2Z', c) + path('M-10 -14C-15 -18 -15 -24 -12 -27C-10 -21 -6 -19 -2 -18H2C6 -19 10 -21 12 -27C15 -24 15 -18 10 -14L13 -4L10 9H-10L-13 -4Z', c)
   + box(-14, 6, 28, 17, 8, c, 'stroke="#8f8f8f" stroke-width="2.5"') + [-6, 6].map(x => disc(x, 14, 2.3, '#8f8f8f') + disc(x, -4, 2.2, '#8f8f8f')).join('');
@@ -68,13 +70,13 @@ function portal(front, top, tool, animal, spark) {
   return [range(2, i => box(20, 105 + i * 31, 140, 9, 0, '#2b2b2b')), `<path fill-rule="evenodd" fill="#000" d="${frame}${hole}"/>`,
     `<path fill-rule="evenodd" fill="${front}" d="M20 10H220A10 10 0 0 1 230 20V220A10 10 0 0 1 220 230H20A10 10 0 0 1 10 220V20A10 10 0 0 1 20 10ZM29 69V209L46 226H141L158 209V69Z"/>`,
     path('M20 10H220A10 10 0 0 1 230 20V62H10V20A10 10 0 0 1 20 10Z', top[1]), path('M20 10H220A10 10 0 0 1 230 20V53H10V20A10 10 0 0 1 20 10Z', top[0]), trough, tool,
-    box(166, 103, 27, 38, 4, '#8f8f8f'), at(179.5, 122, animal('#3a3a3a'), 0, .5), lamp(196, 106, spark, 5, 5), lamp(204, 106, spark, 5, 5), lamp(196, 133, '#2ee61a', 5, 5), vent(204, 208, 23, 4, '#0f0f0f', 5, 2.4)].join('\n');
+    box(166, 103, 27, 38, 4, '#8f8f8f'), at(179.5, 122, animal('#3a3a3a'), 0, .5), lamp(196, 106, spark, 5, 5), lamp(204, 106, spark, 5, 5), lamp(196, 133, '#2ee61a', 5, 5), vent(204, 208, 23, 4, '#0f0f0f', 5, 2.4), openings].join('\n');
 }
 const milker = line('M88 95C92 72 112 80 118 70M96 95C100 78 128 84 132 70', '#4b7f9c', 4) + line('M108 156C140 150 128 180 124 192Q122 210 134 212', '#8f8790', 11) + line('M108 156C140 150 128 180 124 192Q122 210 134 212', '#bcb4bd', 6)
   + box(79, 92, 32, 104, 4, '#000') + box(81, 94, 28, 70, 3, '#9b939c') + box(81, 164, 28, 30, 3, '#45414a') + box(90, 122, 11, 20, 5, '#dcd8dd') + lamp(89, 97, '#ff7a1a', 12, 6);
 const shears = line('M86 95C90 72 116 80 118 70M94 95C98 78 130 84 132 70', '#444', 4) + box(50, 170, 82, 14, 6, '#000') + box(52, 172, 78, 10, 5, '#9a9a9a') + range(9, i => box(56 + i * 8, 179, 3.4, 8, 1, '#c9c9c9')) + box(76, 92, 28, 82, 4, '#000') + box(78, 94, 24, 24, 3, '#b9b9b9') + box(83, 118, 14, 40, 0, '#7f7f7f') + box(87, 118, 4, 40, 0, '#a9a9a9') + box(78, 154, 24, 20, 3, '#9a9a9a') + lamp(80, 97, '#ff2a1a', 6, 6);
 for (const [look, art] of [['Milker', portal(shade('#3a333d', '#2b262e'), ['#8d838e', '#6b636d'], milker, cow, '#ff8a2a')], ['Shearer', portal(shade('#3a3a3a', '#2a2a2a'), ['#8c8c8c', '#686868'], shears, sheep, '#ff2a1a')]]) {
-  add(look, look, art, 240, 600); add(look, look + 'Icon', art, 240, 256);
+  add(look, look, art, 240, 600); add(look, look + 'Icon', art, 240, 256); layout(look, '', [], '95 50 69');
 }
 function harvester(top, tray, code, extra) {
   const shape = 'M20 3H214A17 17 0 0 1 231 20V130A17 17 0 0 1 238 147V220A17 17 0 0 1 221 237H20A17 17 0 0 1 3 220V20A17 17 0 0 1 20 3Z';

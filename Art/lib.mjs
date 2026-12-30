@@ -75,7 +75,7 @@ export const shader = (look, name, code) => shaders.push([look, name, code.trim(
 /** Adds a picture. The view is its size in the units of the shapes, px the width of the PNG file. */
 export const add = (look, name, body, view, px) => files.push({ look, name, body: [body].flat(9).filter(Boolean).join('\n'), view: [view].flat(), px });
 /** Adds the Machine.xml of a look. */
-export const layout = (look, hide, layers = []) => texts.push([look, `<?xml version="1.0" encoding="utf-8"?>\n<Machine>\n${hide ? `  <hide>${hide}</hide>\n` : ''}${layers.length ? `  <layers>\n${layers.join('\n')}\n  </layers>\n` : ''}</Machine>\n`]);
+export const layout = (look, hide, layers = [], sockets = '') => texts.push([look, `<?xml version="1.0" encoding="utf-8"?>\n<Machine>\n${hide ? `  <hide>${hide}</hide>\n` : ''}${sockets ? `  <sockets>${sockets}</sockets>\n` : ''}${layers.length ? `  <layers>\n${layers.join('\n')}\n  </layers>\n` : ''}</Machine>\n`]);
 /** A layer. The area is given in the units of the picture. */
 export function layer(kind, [w, h], area, props) {
   const share = area.map((v, i) => typeof v === 'string' ? v : f(v / (i % 2 ? h : w) * 100)).join(' ');
